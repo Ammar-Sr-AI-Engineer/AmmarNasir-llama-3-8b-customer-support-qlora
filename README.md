@@ -50,6 +50,10 @@ wsl /mnt/c/.../PEFT/venv/bin/python serve.py                         # local inf
 - **Dataset**: [`bitext/Bitext-customer-support-llm-chatbot-training-dataset`](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) (~26.9K examples, single `train` split).
 - **Trainer**: TRL's `SFTTrainer`, `paged_adamw_8bit` optimizer, bf16 compute.
 
+## Author
+
+**Ammar Nasir** - AI Engineer
+
 ## License
 
 MIT — same terms as [`../PEFT`](../PEFT).
