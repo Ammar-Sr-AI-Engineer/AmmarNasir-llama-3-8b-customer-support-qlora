@@ -1,0 +1,10 @@
+venv/
+results/
+results_full/
+merged_customer_support_model/
+merged_customer_support_model_full/
+__pycache__/
+*.pyc
+*.log
+.ipynb_checkpoints/
+.claude/
