@@ -2,6 +2,9 @@
 
 A parameter-efficient fine-tuning (QLoRA) pipeline that adapts **Meta-Llama-3-8B-Instruct** to the **Bitext customer-support LLM chatbot** dataset — a companion project to [`../PEFT`](../PEFT), which fine-tuned the same base model on the general-purpose OpenAssistant-Guanaco dataset instead.
 
+**Trained model (LoRA adapter):** [huggingface.co/AmmarNasir/llama-3-8b-customer-support-qlora](https://huggingface.co/AmmarNasir/llama-3-8b-customer-support-qlora)
+**Full results write-up:** [`results.md`](results.md) — method, held-out eval numbers, base-vs-fine-tuned comparisons, and engineering notes.
+
 ## What's different from `../PEFT`
 
 - **Dataset**: [`bitext/Bitext-customer-support-llm-chatbot-training-dataset`](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) — 26,872 instruction/response pairs across 27 customer-service intents (order cancellation, refunds, account management, payments, shipping, etc.), license CDLA-Sharing-1.0.
@@ -23,10 +26,11 @@ wsl /mnt/c/Users/ammar/Downloads/Projects/Finetunings/PEFT/venv/bin/python fine_
 | File | Purpose |
 |---|---|
 | [`fine_tune.py`](fine_tune.py) | Smoke-test QLoRA training run (1K examples, 100 steps) |
-| [`fine_tune_full.py`](fine_tune_full.py) | Full-scale training (full dataset with a 90/10 train/val split, 3 epochs, TensorBoard logging) — **prepared, not yet run** |
+| [`fine_tune_full.py`](fine_tune_full.py) | Full-scale training (full dataset, 90/10 train/val split, early stopping, TensorBoard logging) |
 | [`merge_and_save.py`](merge_and_save.py) | Merges the trained LoRA adapter into the base model |
 | [`evaluate.py`](evaluate.py) | Held-out perplexity + qualitative generation |
 | [`compare_base_vs_finetuned.py`](compare_base_vs_finetuned.py) | Base vs. fine-tuned perplexity/qualitative comparison |
+| [`demo_diverse_questions.py`](demo_diverse_questions.py) | Base vs. fine-tuned generations on fresh, hand-written questions across different support intents |
 | [`serve.py`](serve.py) | FastAPI server (`/health`, `/generate`) for local inference |
 
 ## Usage
